@@ -67,6 +67,12 @@ The model must predict `log(Appliances)`. The app calls it 1,008 times per week,
 | What-if forecast, average of 4 weeks | 0.08 | 80.8 | 35.7 |
 | Baseline: same time last week | -0.63 | 106.8 | 49.2 |
 
+## Analysis
+
+The notebooks and scripts behind the model and the Lab 1 report are in `analysis/`: data checks,
+exploratory analysis, feature engineering, time-series analysis and the comparison of seven linear
+regression models. They have their own requirements. See [`analysis/README.md`](analysis/README.md).
+
 ## Tests
 
 ```powershell
