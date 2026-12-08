@@ -3,3 +3,9 @@ __pycache__/
 .venv/
 .pytest_cache/
 artifacts/*.joblib
+
+# analysis outputs
+analysis/output/
+analysis/figures/
+analysis/data/
+.ipynb_checkpoints/
