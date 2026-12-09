@@ -98,7 +98,7 @@ def house(side: str, title: str, color: str) -> html.Div:
     return html.Div(className="house", id=f"house-{side}", children=[
         html.Div(id=f"house-{side}-art", className="house-art"),
         html.Div(className="house-text", children=[
-            html.Div([html.Span(className="swatch", style={"background": color}), title], className="number-label"),
+            html.Div([P.swatch(color), html.Span(title)], className="number-label"),
             html.Div([html.Span("", id=f"house-{side}-wh", className="number-value"),
                       html.Span("", id=f"house-{side}-change", className="change")], className="house-number"),
             html.Div("", id=f"house-{side}-conditions", className="house-conditions")])])
@@ -108,7 +108,7 @@ def layout() -> list:
     return [
         html.Div(className="what-if", children=[
             html.Div(className="panel", children=[
-                html.H2("Change the conditions"),
+                P.heading("Change the conditions", "sliders"),
                 html.P("Each change is added to the recorded values for the whole week."),
                 html.Div(className="presets", children=[*preset_buttons(N.KEYS),
                                                         html.Button("Reset", id="reset", n_clicks=0, className="quiet")]),
@@ -124,7 +124,7 @@ def layout() -> list:
             ]),
         ]),
         html.Div(className="panel", children=[
-            html.H2("Effect of each slider"),
+            P.heading("Effect of each slider", "trend"),
             html.P("Week-average forecast as one slider moves and the others stay where they are. "
                    "This shows what the model learned, not proof of cause."),
             html.Div(P.graph("effects", height=280), className="scroll"),

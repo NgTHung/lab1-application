@@ -67,6 +67,14 @@ The model must predict `log(Appliances)`. The app calls it 1,008 times per week,
 | What-if forecast, average of 4 weeks | 0.08 | 80.8 | 35.7 |
 | Baseline: same time last week | -0.63 | 106.8 | 49.2 |
 
+## Design
+
+The interface follows the *Smart Home / IoT dashboard* template from
+[ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill): dark mode (OLED) with bento cards,
+Fira Sans for text and Fira Code for numbers (self-hosted in `assets/fonts`). Colors are CSS tokens at the top of
+`assets/style.css`; the chart colors are the same values in `screen/parts.py`. Each line keeps its color on every
+screen and also differs by line style.
+
 ## Analysis
 
 The notebooks and scripts behind the model and the Lab 1 report are in `analysis/`: data checks,

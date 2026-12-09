@@ -12,6 +12,7 @@ from dash import ALL, ClientsideFunction, Dash, Input, Output, State, ctx, dcc, 
 import config
 from core.forecast import STEPS_PER_DAY, STEPS_PER_WEEK
 from screen import numbers as N
+from screen import parts as P
 from screen import predict, what_if, why
 
 STEP_NAMES = ["Predict", "What if?", "Why two lines?"]
@@ -25,7 +26,7 @@ def step_buttons() -> html.Nav:
 
 def time_bar() -> html.Div:
     return html.Div(id="time-bar", className="time-bar", children=[
-        html.Button("Play", id="play", n_clicks=0, className="play"),
+        html.Button("Play", id="play", n_clicks=0, className="play", title="Play or pause the week"),
         dcc.RadioItems(id="speed", className="choice", value=1, inline=True,
                        options=[{"label": "1x", "value": 1}, {"label": "4x", "value": 4}]),
         html.Div("", id="now", className="now"),
@@ -41,10 +42,13 @@ app.layout = html.Main([
     dcc.Store(id="active", data=1),
     dcc.Store(id="settings", data={"keys": N.KEYS, "live": config.LIVE_DRAG}),
     dcc.Interval(id="tick", interval=250, disabled=True),
-    html.Header([
-        html.Div([html.H1("Appliance energy"),
-                  html.P("One Linear Regression model predicts how much energy a home's appliances use in the next "
-                         "10 minutes. It uses past readings, the time, temperature, humidity and wind.")]),
+    html.Header(className="topbar", children=[
+        html.Div(className="brand", children=[
+            html.Div(P.icon(P.ICONS["zap"]), className="brand-mark"),
+            html.Div([html.Div([html.Span(className="live-dot"), "Energy forecast"], className="eyebrow"),
+                      html.H1("Appliance energy"),
+                      html.P("One Linear Regression model predicts how much energy a home's appliances use in the next "
+                             "10 minutes. It uses past readings, the time, temperature, humidity and wind.")])]),
         html.Div(className="week", children=[
             html.Label("Week starting", htmlFor="week"),
             dcc.Dropdown(id="week", clearable=False, value=N.WEEKS[0],
@@ -82,7 +86,7 @@ client("play", Output("tick", "disabled"), Output("step", "value"), Input("play"
 client("tick", Output("tick", "disabled", allow_duplicate=True), Output("step", "value", allow_duplicate=True),
        Input("tick", "n_intervals"), State("step", "value"), State("speed", "value"), State("tick", "disabled"),
        prevent_initial_call=True)
-client("playLabel", Output("play", "children"), Input("tick", "disabled"))
+client("playLabel", Output("play", "children"), Output("play", "className"), Input("tick", "disabled"))
 client("paintTime", Output("now", "children"), Output("sky-days", "children"), Input("base", "data"), Input("step", "value"))
 client("paintPredict", Output("predict-chart", "figure"), Output("n-predicted", "children"), Output("n-actual", "children"),
        Output("n-off", "children"), Output("n-next", "children"), Output("n-next-label", "children"),

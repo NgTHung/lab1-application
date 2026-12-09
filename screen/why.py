@@ -36,14 +36,15 @@ def coefficient_figure(model) -> go.Figure | None:
     ranked = sorted(values, key=lambda name: -abs(values[name]))
     shown = [n for i, n in enumerate(ranked) if i < 10 or n in CONTROLS]
     chart = go.Figure()
-    for name, color, chosen in (("Past readings and time", P.INK, [n for n in shown if n not in CONTROLS]),
+    for name, color, chosen in (("Past readings and time", P.NEUTRAL, [n for n in shown if n not in CONTROLS]),
                                 ("Conditions (the sliders)", P.AFTER, [n for n in shown if n in CONTROLS])):
         if chosen:
             chart.add_bar(x=[values[n] for n in chosen], y=[feature_label(n) for n in chosen], name=name, orientation="h",
                           marker=dict(color=color, cornerradius=4), hovertemplate="%{y}: %{x:+.3f}<extra></extra>")
     P.style(chart, 90 + 28 * len(shown))
     chart.update_layout(hovermode="closest", barmode="overlay", bargap=0.35, margin=dict(l=180, b=50))
-    chart.update_yaxes(categoryorder="array", categoryarray=[feature_label(n) for n in shown][::-1], showgrid=False)
+    chart.update_yaxes(categoryorder="array", categoryarray=[feature_label(n) for n in shown][::-1], showgrid=False,
+                     tickfont=dict(family=P.FONT, size=13, color=P.NEUTRAL))
     chart.update_xaxes(title="change in log usage", zeroline=True, zerolinecolor=P.INK_2)
     return chart
 
@@ -59,7 +60,7 @@ def chain(rows: list[str]) -> html.Div:
 
 def way(title: str, color: str, text: str, rows: list[str], score: dict, baseline: dict) -> html.Div:
     return html.Div(className="panel", children=[
-        html.H3([html.Span(className="swatch", style={"background": color}), title]),
+        html.H3([P.swatch(color), title]),
         html.P(text), chain(rows),
         html.Div(className="score", children=[
             html.Span(f"R² {score['R2']:.2f}", className="number-value"),
@@ -77,7 +78,7 @@ def layout(model=None) -> list:
             way(P.WHAT_IF_NAME, P.BEFORE, "Builds on its own guesses. Good at slider effects, weak at exact usage.",
                 ["rrrn", "rrgn", "rggn"], far, far_base)]),
         html.Div(className="panel", children=[
-            html.H2("Watch them separate"),
+            P.heading("Watch them separate", "split"),
             html.P("Same model, same start. Drag to see what happens as the what-if forecast goes longer without a real reading. "
                    "It uses the recorded conditions here, so your changes do not matter."),
             dcc.Slider(id="hours", min=0, max=STEPS_PER_DAY - 1, step=1, value=STEPS_PER_DAY - 1, updatemode="drag",
@@ -89,13 +90,13 @@ def layout(model=None) -> list:
     ]
     if coefficients:
         blocks.append(html.Div(className="panel", children=[
-            html.H2("What the model relies on"),
+            P.heading("What the model relies on", "bars"),
             html.P("Each bar shows how the prediction changes when one input rises by its typical amount (one standard "
                    "deviation) and the others stay the same. Right means higher, left means lower. Inputs that move "
                    "together share their effect, so do not read one bar alone."),
             P.graph("coefficients", coefficients)]))
     blocks.append(html.Div(className="panel", children=[
-        html.H2("How accurate is it?"),
+        P.heading("How accurate is it?", "target"),
         html.P(f"{model.label}. Scores use test data only. Higher R² is better; lower RMSE and MAE are better."),
         P.table(["Method", "Measured on", "R²", "RMSE (Wh)", "MAE (Wh)"],
                 [[r["name"], r["period"], f"{r['R2']:.2f}", f"{r['RMSE']:.1f}", f"{r['MAE']:.1f}"] for r in N.SCORES])]))

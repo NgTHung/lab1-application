@@ -24,7 +24,7 @@
     return [150, 300, 450, 600, 800, 1000, 1200].find((v) => v >= top) || top;
   }
   function verticalLine(x) {
-    return [{ type: "line", x0: x, x1: x, y0: 0, y1: 1, yref: "paper", line: { color: "#13243f", width: 1.5 } }];
+    return [{ type: "line", x0: x, x1: x, y0: 0, y1: 1, yref: "paper", line: { color: "#f8fafc", width: 1.5, dash: "dot" } }];
   }
 
   dash.story = {
@@ -62,7 +62,7 @@
       return [next >= last, next];
     },
 
-    playLabel: (stopped) => (stopped ? "Play" : "Pause"),
+    playLabel: (stopped) => (stopped ? ["Play", "play"] : ["Pause", "play playing"]),
 
     paintTime(base, step) {
       if (!base) return skip(2);
