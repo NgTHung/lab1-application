@@ -5,7 +5,7 @@ scored on the same test period (23 Apr - 27 May 2016). Model choices were made
 earlier with time-series cross-validation in notebooks 02 and 03; the test
 period is only used here to report the final numbers side by side.
 
-Usage (from the repository root, with the packages in analysis/requirements.txt):
+Usage (from the repository root, with the packages in requirements.txt):
     python analysis/compare_models.py                 # writes to analysis/output/
     python analysis/compare_models.py --out DIR       # writes to DIR/generated and DIR/figures
 

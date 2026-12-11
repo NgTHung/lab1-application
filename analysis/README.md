@@ -8,12 +8,11 @@ All of it reads the same file as the app, `../data/energydata_complete.csv`.
 
 ## Setup
 
-The analysis needs more packages than the app (statsmodels, arch, seaborn, Jupyter), so it has its own
-environment:
+The app and the analysis share one environment. From the repository root:
 
 ```powershell
-uv venv analysis\.venv --python 3.12
-uv pip install --python analysis\.venv -r analysis\requirements.txt
+uv venv .venv --python 3.12
+uv pip install --python .venv -r requirements.txt
 ```
 
 ## Notebooks
@@ -34,7 +33,7 @@ To run them again:
 
 ```powershell
 cd analysis\notebooks
-..\.venv\Scripts\python -m jupyter nbconvert --to notebook --execute --inplace *.ipynb
+..\..\.venv\Scripts\python -m jupyter nbconvert --to notebook --execute --inplace *.ipynb
 ```
 
 `03_time_series_analysis` takes about 20 minutes. The notebooks save their figures to `analysis/figures/`
@@ -43,8 +42,8 @@ and the feature tables to `analysis/data/processed/`. Both folders are ignored b
 ## Scripts
 
 ```powershell
-analysis\.venv\Scripts\python analysis\train_model.py       # trains the final model (M4), prints the scores
-analysis\.venv\Scripts\python analysis\compare_models.py    # fits M1 to M7, about 45 s
+.venv\Scripts\python analysis\train_model.py       # trains the final model (M4), prints the scores
+.venv\Scripts\python analysis\compare_models.py    # fits M1 to M7, about 45 s
 ```
 
 `train_model.py` needs only numpy, pandas and scikit-learn. It saves the model to `analysis/output/model.joblib`.
